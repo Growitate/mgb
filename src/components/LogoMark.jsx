@@ -1,63 +1,80 @@
 import React from 'react';
+import { BRAND } from '../data/site';
 
-export function LogoMark({ variant = 'dark', showSub = false }) {
+export function BrandEmblem({
+  variant = 'dark',
+  full = false,
+  className = 'h-11 w-auto',
+  alt = `${BRAND.name} logo`,
+}) {
   const isLight = variant === 'light';
+  const src = full
+    ? isLight
+      ? BRAND.logoLight
+      : BRAND.logoDark
+    : isLight
+      ? BRAND.logoEmblemLight
+      : BRAND.logoEmblemDark;
 
   return (
-    <span className="inline-flex items-center gap-3 select-none">
-      {/* Forest green & gold architectural house crest */}
-      <span
-        className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${
-          isLight
-            ? 'bg-forest-800 ring-1 ring-gold-500/50'
-            : 'bg-forest-950 ring-1 ring-gold-500/40 shadow-subtle'
-        }`}
-      >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 32 32"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5.5 15.5L16 6.5L26.5 15.5"
-            stroke="#C9A24B"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M9.5 14V24.5H22.5V14"
-            stroke="#FAF8F2"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M14 24.5V18.2C14 17.26 14.76 16.5 15.7 16.5H16.3C17.24 16.5 18 17.26 18 18.2V24.5"
-            stroke="#E3C98A"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </span>
+    <img
+      src={src}
+      alt={alt}
+      width={full ? 410 : 386}
+      height={full ? 355 : 310}
+      decoding="async"
+      className={`object-contain select-none ${className}`}
+    />
+  );
+}
 
-      <span className="flex flex-col leading-none">
+export function LogoMark({
+  variant = 'dark',
+  showSub = true,
+  size = 'md',
+}) {
+  const isLight = variant === 'light';
+  const isLarge = size === 'lg';
+
+  if (isLarge) {
+    return (
+      <span className="inline-flex items-center select-none">
+        <BrandEmblem
+          variant={variant}
+          full
+          alt={`${BRAND.name} — Discovering Home, Together`}
+          className="h-24 w-auto transition-transform duration-300 group-hover:scale-[1.03] sm:h-28"
+        />
+      </span>
+    );
+  }
+
+  return (
+    <span className="inline-flex min-w-0 items-center gap-2 xs:gap-2.5 sm:gap-3 select-none">
+      <BrandEmblem
+        variant={variant}
+        alt=""
+        className="h-9 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105 xs:h-11 sm:h-12"
+      />
+
+      <span className="flex min-w-0 flex-col leading-none">
         <span
-          className={`font-serif text-xl font-semibold tracking-tight ${
+          className={`truncate font-serif text-base font-semibold tracking-tight xs:text-lg sm:text-xl ${
             isLight ? 'text-ivory-50' : 'text-forest-950'
           }`}
         >
-          MGB <span className={isLight ? 'text-gold-300' : 'text-forest-600'}>Realty</span>
+          MGB{' '}
+          <span className={isLight ? 'text-gold-300' : 'text-forest-600'}>
+            Realty
+          </span>
         </span>
         {showSub && (
           <span
-            className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] ${
-              isLight ? 'text-gold-300/80' : 'text-ink-500'
+            className={`mt-1 hidden truncate text-[10px] font-medium italic tracking-[0.04em] xs:block ${
+              isLight ? 'text-gold-300/85' : 'text-ink-500'
             }`}
           >
-            Goa Advisory
+            Discovering Home, Together
           </span>
         )}
       </span>

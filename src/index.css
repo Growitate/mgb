@@ -29,19 +29,34 @@
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: var(--ivory-50);
     color: var(--ink-900);
-    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 16px;
     line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
+    min-height: 100vh;
+    min-height: 100dvh;
     background-color: var(--ivory-50);
     color: var(--ink-900);
     overflow-x: hidden;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -50,6 +65,23 @@
   .font-display {
     font-family: 'Playfair Display', Georgia, serif;
     letter-spacing: -0.015em;
+    overflow-wrap: break-word;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  /* Prevent iOS Safari forced viewport zoom on form input focus */
+  @media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 
   /* Accessible gold focus ring everywhere */
@@ -66,18 +98,18 @@
   }
 
   .section-pad {
-    @apply py-14 md:py-24;
+    @apply py-12 sm:py-16 md:py-24;
   }
 
   .hero-heading {
-    font-size: clamp(2.75rem, 6vw, 5rem);
-    line-height: 1.06;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    line-height: 1.08;
     font-weight: 600;
   }
 
   .section-heading {
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.14;
+    font-size: clamp(1.7rem, 4vw, 3rem);
+    line-height: 1.15;
     font-weight: 600;
   }
 
@@ -103,10 +135,12 @@
     background: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-300) 100%);
   }
 
-  .btn-gold:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 34px -10px rgba(201, 162, 75, 0.55);
-    filter: brightness(1.03);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -10px rgba(201, 162, 75, 0.55);
+      filter: brightness(1.03);
+    }
   }
 
   /* Secondary Dark CTA — forest-950 pill with white text */
@@ -114,20 +148,24 @@
     @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-forest-950 px-6 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 shadow-subtle;
   }
 
-  .btn-forest:hover {
-    @apply bg-forest-800;
-    transform: translateY(-2px);
-    box-shadow: 0 14px 32px -12px rgba(10, 34, 25, 0.35);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-forest:hover {
+      @apply bg-forest-800;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -12px rgba(10, 34, 25, 0.35);
+    }
   }
 
   /* Ghost CTA on light surface */
   .btn-ghost-light {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-forest-950/20 bg-white/75 px-6 py-3.5 text-sm font-semibold text-forest-800 backdrop-blur-sm transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-forest-950/20 bg-white/80 px-6 py-3.5 text-sm font-semibold text-forest-800 backdrop-blur-sm transition-all duration-300;
   }
 
-  .btn-ghost-light:hover {
-    @apply border-forest-800 bg-forest-950 text-white;
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-ghost-light:hover {
+      @apply border-forest-800 bg-forest-950 text-white;
+      transform: translateY(-2px);
+    }
   }
 
   /* Ghost CTA on dark surface */
@@ -135,20 +173,24 @@
     @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300;
   }
 
-  .btn-ghost-dark:hover {
-    @apply border-gold-300 bg-white/15;
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-ghost-dark:hover {
+      @apply border-gold-300 bg-white/15;
+      transform: translateY(-2px);
+    }
   }
 }
 
 /* Chamfered / angled architectural corner for About teaser image */
 .angled-corner-photo {
+  -webkit-clip-path: polygon(0 0, calc(100% - 64px) 0, 100% 64px, 100% 100%, 0 100%);
   clip-path: polygon(0 0, calc(100% - 64px) 0, 100% 64px, 100% 100%, 0 100%);
   border-radius: 24px;
 }
 
 @media (max-width: 640px) {
   .angled-corner-photo {
+    -webkit-clip-path: polygon(0 0, calc(100% - 42px) 0, 100% 42px, 100% 100%, 0 100%);
     clip-path: polygon(0 0, calc(100% - 42px) 0, 100% 42px, 100% 100%, 0 100%);
   }
 }
@@ -181,6 +223,14 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Safe-area helpers for notched phones */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-bottom {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
 }
 
 @media (prefers-reduced-motion: reduce) {

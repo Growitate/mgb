@@ -2,24 +2,29 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
+  Award,
   ChevronRight,
   Compass,
   FileCheck2,
   Layers,
   Map,
+  ShieldCheck,
   Target,
   TrendingUp,
   UserCheck,
 } from 'lucide-react';
 import {
+  BRAND,
   BRAND_STORY,
-  PROCESS_STEPS,
   WHY_MGB_USPS,
+  getWhatsAppUrl,
 } from '../data/site';
 import { DETAILED_SERVICES } from '../data/services';
 import { SectionHeading } from '../components/SectionHeading';
 import { ServiceCard } from '../components/ServiceCard';
+import { Testimonials } from '../components/Testimonials';
 import { CtaBanner } from '../components/CtaBanner';
+import { BrandEmblem, WhatsAppIcon } from '../components/LogoMark';
 import { SmartImage } from '../components/SmartImage';
 import { PageTransition } from '../components/PageTransition';
 import { SEO } from '../components/SEO';
@@ -60,22 +65,33 @@ export function About() {
               <span className="text-forest-800">About</span>
             </nav>
 
-            <div className="relative z-10 mt-5 max-w-4xl">
-              <span className="eyebrow-label inline-flex items-center gap-2 text-gold-700">
-                <span className="h-2 w-2 rounded-full bg-gold-500" />
-                About MGB Realty
-              </span>
-              <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.12] text-forest-800 sm:text-5xl lg:text-[56px]">
-                Built on Experience. Driven by Trust.{' '}
-                <span className="italic bg-gradient-to-r from-[#8E6919] via-[#B48A2D] to-[#C9A24B] bg-clip-text text-transparent">
-                  Focused on Your Future.
+            <div className="relative z-10 mt-5 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+              <div className="max-w-3xl">
+                <span className="eyebrow-label inline-flex items-center gap-2 text-gold-700">
+                  <span className="h-2 w-2 rounded-full bg-gold-500" />
+                  About MGB Realty
                 </span>
-              </h1>
-              <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-ink-500 sm:text-[17px]">
-                A Goa-based real estate consultancy dedicated to clear guidance,
-                curated inventory, and long-term client relationships across
-                residential, luxury, and commercial segments.
-              </p>
+                <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.12] text-forest-800 sm:text-5xl lg:text-[56px]">
+                  Built on Experience. Driven by Trust.{' '}
+                  <span className="italic bg-gradient-to-r from-[#8E6919] via-[#B48A2D] to-[#C9A24B] bg-clip-text text-transparent">
+                    Focused on Your Future.
+                  </span>
+                </h1>
+                <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-ink-500 sm:text-[17px]">
+                  A Goa-based real estate consultancy dedicated to clear guidance,
+                  curated inventory, and long-term client relationships across
+                  residential, luxury, and commercial segments.
+                </p>
+              </div>
+
+              <div className="shrink-0 rounded-[24px] border border-gold-500/25 bg-ivory-50/90 px-7 py-6 shadow-subtle">
+                <BrandEmblem
+                  variant="dark"
+                  full
+                  alt="MGB Realty — Discovering Home, Together"
+                  className="h-28 w-auto sm:h-36"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -136,8 +152,8 @@ export function About() {
               </div>
 
               {/* Floating 5+ Years Badge */}
-              <div className="absolute -bottom-5 left-4 sm:left-6">
-                <div className="flex items-center gap-3.5 rounded-2xl border border-gold-500/40 bg-forest-950 px-5 py-4 text-ivory-50 shadow-lifted">
+              <div className="absolute -bottom-5 left-3 right-3 sm:left-6 sm:right-auto">
+                <div className="inline-flex max-w-full items-center gap-3.5 rounded-2xl border border-gold-500/40 bg-forest-950 px-4 py-3.5 text-ivory-50 shadow-lifted sm:px-5 sm:py-4">
                   <span className="font-serif text-3xl font-bold text-gold-300">
                     5+
                   </span>
@@ -152,6 +168,115 @@ export function About() {
                 </div>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2.5 Leadership / Founder Section */}
+      <section className="pb-14 md:pb-24">
+        <div className="container-site">
+          <div className="relative overflow-hidden rounded-[28px] border border-forest-950/[0.06] bg-white p-6 shadow-soft sm:p-10 lg:p-12">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-ivory-100 blur-3xl"
+            />
+
+            <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              {/* Executive Portrait */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55 }}
+                className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none"
+              >
+                <div className="overflow-hidden rounded-[24px] border border-gold-500/30 bg-ivory-50 shadow-lifted">
+                  <SmartImage
+                    src="/images/founder-portrait.webp"
+                    alt="Mohemmad Gous Bagwan — Founder & Principal Advisor, MGB Realty Goa"
+                    wrapperClassName="w-full bg-ivory-50"
+                    className="block h-auto w-full object-contain"
+                  />
+                  <div className="flex items-center justify-between gap-3 bg-forest-950 px-5 py-4 text-ivory-50">
+                    <div>
+                      <p className="font-serif text-lg font-semibold leading-snug text-gold-300 sm:text-xl">
+                        Mohemmad Gous Bagwan
+                      </p>
+                      <p className="mt-0.5 text-xs font-semibold tracking-wide text-ivory-50">
+                        Founder & Principal Advisor
+                      </p>
+                      <p className="mt-0.5 text-xs text-ivory-100/75">
+                        MGB Realty Goa
+                      </p>
+                    </div>
+                    <BrandEmblem
+                      variant="light"
+                      alt=""
+                      className="h-9 w-auto shrink-0"
+                    />
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Leadership Editorial Copy */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: 0.08 }}
+                className="lg:col-span-7"
+              >
+                <span className="eyebrow-label inline-flex items-center gap-2 text-gold-700">
+                  <span className="h-2 w-2 rounded-full bg-gold-500" />
+                  Leadership
+                </span>
+                <h2 className="section-heading mt-3 text-forest-800">
+                  Personal Accountability at Every Step
+                </h2>
+
+                <p className="mt-4 text-[16px] leading-relaxed text-ink-500">
+                  At the helm of MGB Realty, every client mandate is overseen
+                  with direct, hands-on involvement—combining deep on-ground
+                  familiarity across North and South Goa with transparent advice
+                  on market value, zoning clarity, financing, and documentation.
+                </p>
+
+                <blockquote className="my-6 rounded-2xl border border-gold-500/25 bg-ivory-50 p-5 sm:p-6">
+                  <p className="font-serif text-lg italic leading-relaxed text-forest-800 sm:text-xl">
+                    “At MGB Realty, we believe every property decision deserves
+                    honesty, clarity and personal attention. Our commitment is
+                    to guide every client with transparency, protect their
+                    interests and build relationships that last beyond the
+                    transaction.”
+                  </p>
+                </blockquote>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-ivory-100 px-4 py-2 text-xs font-bold text-forest-950">
+                    <ShieldCheck className="h-4 w-4 text-gold-700" />
+                    <span>{BRAND.reraDisplay}</span>
+                  </div>
+                  <div className="inline-flex items-center gap-2 rounded-full bg-ivory-100 px-4 py-2 text-xs font-semibold text-forest-800">
+                    <Award className="h-4 w-4 text-gold-700" />
+                    <span>5+ Years Goa Real Estate Experience</span>
+                  </div>
+                </div>
+
+                <div className="mt-7">
+                  <a
+                    href={getWhatsAppUrl(
+                      'Hi MGB Realty, I would like to schedule a consultation regarding Goa property.'
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-forest"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 text-gold-300" />
+                    <span>Connect Directly</span>
+                  </a>
+                </div>
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -283,64 +408,8 @@ export function About() {
         </div>
       </section>
 
-      {/* 6. Animated Process Timeline */}
-      <section className="pb-12 md:pb-20">
-        <div className="container-site">
-          <div className="rounded-[28px] bg-forest-950 px-6 py-12 text-ivory-50 shadow-lifted sm:px-10 sm:py-16 lg:px-14">
-            <SectionHeading
-              dark
-              eyebrow="How We Work"
-              title="A Clear Five-Step Journey"
-              description="Structured, unhurried milestones from your first conversation to confident possession and post-sale support."
-            />
-
-            <div className="relative mt-12">
-              {/* Desktop Horizontal Gold Line */}
-              <motion.div
-                aria-hidden="true"
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-none absolute left-6 right-6 top-6 hidden h-[2px] origin-left bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500/40 lg:block"
-              />
-
-              {/* Mobile Vertical Gold Line */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-6 left-6 top-6 w-[2px] bg-gradient-to-b from-gold-500 via-gold-300/60 to-gold-500/20 lg:hidden"
-              />
-
-              <ol className="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-6">
-                {PROCESS_STEPS.map((item, idx) => (
-                  <motion.li
-                    key={item.step}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.5, delay: idx * 0.08 }}
-                    className="relative flex items-start gap-5 lg:flex-col lg:gap-5"
-                  >
-                    {/* Gold Node */}
-                    <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-500 font-serif text-base font-bold text-forest-950 shadow-gold ring-4 ring-forest-950">
-                      {item.step}
-                    </span>
-
-                    <div className="pt-1 lg:pt-0">
-                      <h3 className="font-serif text-xl font-semibold text-ivory-50">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-ivory-100/75">
-                        {item.description}
-                      </p>
-                    </div>
-                  </motion.li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 6. Client Testimonials */}
+      <Testimonials dark />
 
       {/* 7. CTA Banner */}
       <CtaBanner

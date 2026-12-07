@@ -5,7 +5,6 @@ import {
   Bath,
   BedDouble,
   Compass,
-  Heart,
   MapPin,
   Maximize2,
   ShieldCheck,
@@ -15,11 +14,7 @@ import { getWhatsAppUrl } from '../data/site';
 import { SmartImage } from './SmartImage';
 import { WhatsAppIcon } from './LogoMark';
 
-export function PropertyCard({
-  property,
-  isSaved = false,
-  onToggleSave,
-}) {
+export function PropertyCard({ property }) {
   const isRent = property.status === 'For Rent';
   const whatsappUrl = getWhatsAppUrl(
     `Hi MGB Realty, I'm interested in ${property.name} (${property.location}).`
@@ -34,19 +29,13 @@ export function PropertyCard({
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="group relative flex flex-col overflow-hidden rounded-[24px] border border-forest-950/[0.06] bg-white shadow-subtle transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lifted"
     >
-      {/* Top Image Container */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory-100">
+      {/* Top Image Container — Pure white background, natural full-bleed uncropped fit */}
+      <div className="relative w-full overflow-hidden bg-white">
         <SmartImage
           src={property.images[0]?.src}
           alt={property.images[0]?.alt || property.name}
-          wrapperClassName="h-full w-full"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-        />
-
-        {/* Soft bottom gradient for subtle category badge contrast */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-forest-950/50 to-transparent"
+          wrapperClassName="w-full bg-white"
+          className="block h-auto w-full object-contain bg-white"
         />
 
         {/* Status Pill Top Left */}
@@ -67,28 +56,6 @@ export function PropertyCard({
           )}
         </div>
 
-        {/* Heart Save Button Top Right with Spring Pop */}
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.82 }}
-          animate={isSaved ? { scale: [1, 1.28, 0.94, 1] } : { scale: 1 }}
-          transition={{ type: 'spring', stiffness: 450, damping: 18 }}
-          onClick={() => onToggleSave?.(property.id)}
-          aria-label={isSaved ? `Remove ${property.name} from saved` : `Save ${property.name}`}
-          aria-pressed={isSaved}
-          className={`absolute right-3.5 top-3.5 z-10 flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition-colors ${
-            isSaved
-              ? 'bg-forest-950 text-gold-500 shadow-md ring-1 ring-gold-500/50'
-              : 'bg-white/88 text-forest-800 hover:bg-white'
-          }`}
-        >
-          <Heart
-            className={`h-4 w-4 transition-colors ${
-              isSaved ? 'fill-gold-500 text-gold-500' : 'text-forest-800'
-            }`}
-          />
-        </motion.button>
-
         {/* Property Type Chip Bottom Left */}
         <span className="absolute bottom-3.5 left-3.5 z-10 rounded-full bg-forest-950/75 px-3 py-1 text-[11px] font-semibold tracking-wide text-ivory-50 backdrop-blur-md">
           {property.type}
@@ -96,23 +63,23 @@ export function PropertyCard({
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
         <div>
           {/* Name + Location Left | Starting At Price Top Right */}
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h3 className="font-serif text-xl font-semibold leading-snug text-forest-800 transition-colors group-hover:text-forest-600">
+              <h3 className="font-serif text-xl font-semibold leading-snug text-forest-800 transition-colors group-hover:text-forest-600 sm:text-2xl">
                 {property.name}
               </h3>
-              <p className="mt-1.5 flex items-center gap-1.5 text-sm text-ink-500">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-gold-700" />
-                <span className="truncate">{property.location}</span>
+              <p className="mt-1.5 flex items-start gap-1.5 text-sm leading-snug text-ink-500">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-700" />
+                <span>{property.location}</span>
               </p>
             </div>
 
             <div className="shrink-0 text-right">
               <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-ink-500">
-                Starting at
+                {property.priceLabel || 'Starting at'}
               </span>
               <span className="mt-0.5 block font-sans text-lg font-extrabold tracking-tight text-forest-950">
                 {property.startingPrice}
@@ -127,33 +94,53 @@ export function PropertyCard({
             {/* Spec Row with Icons */}
             {property.isPlot ? (
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-ink-500">
-                <span className="inline-flex items-center gap-1.5">
-                  <Maximize2 className="h-3.5 w-3.5 text-forest-600" />
-                  <span>{property.specs.area}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Compass className="h-3.5 w-3.5 text-forest-600" />
-                  <span>{property.specs.facing}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-forest-600" />
-                  <span>{property.specs.zoning}</span>
-                </span>
+                {property.specs.area && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Maximize2 className="h-3.5 w-3.5 text-forest-600" />
+                    <span>{property.specs.area}</span>
+                  </span>
+                )}
+                {property.specs.facing && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Compass className="h-3.5 w-3.5 text-forest-600" />
+                    <span>{property.specs.facing}</span>
+                  </span>
+                )}
+                {property.specs.zoning && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <ShieldCheck className="h-3.5 w-3.5 text-forest-600" />
+                    <span>{property.specs.zoning}</span>
+                  </span>
+                )}
               </div>
             ) : (
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-ink-500">
-                <span className="inline-flex items-center gap-1.5">
-                  <BedDouble className="h-3.5 w-3.5 text-forest-600" />
-                  <span>{property.specs.beds} Beds</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Bath className="h-3.5 w-3.5 text-forest-600" />
-                  <span>{property.specs.baths} Baths</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Maximize2 className="h-3.5 w-3.5 text-forest-600" />
-                  <span>{property.specs.area}</span>
-                </span>
+                {(property.specs.bhk || property.specs.beds) && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <BedDouble className="h-3.5 w-3.5 text-forest-600" />
+                    <span>
+                      {property.specs.bhk || `${property.specs.beds} Beds`}
+                    </span>
+                  </span>
+                )}
+                {property.specs.baths && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Bath className="h-3.5 w-3.5 text-forest-600" />
+                    <span>{property.specs.baths} Baths</span>
+                  </span>
+                )}
+                {property.specs.area && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Maximize2 className="h-3.5 w-3.5 text-forest-600" />
+                    <span>{property.specs.area}</span>
+                  </span>
+                )}
+                {property.specs.plotArea && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Compass className="h-3.5 w-3.5 text-forest-600" />
+                    <span>Plot {property.specs.plotArea}</span>
+                  </span>
+                )}
                 {property.specs.pool && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-ivory-100 px-2 py-0.5 text-[11px] font-semibold text-forest-800">
                     <Waves className="h-3 w-3 text-forest-600" />

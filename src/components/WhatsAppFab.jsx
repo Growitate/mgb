@@ -9,7 +9,7 @@ export function WhatsAppFab() {
   );
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 sm:bottom-7 sm:right-7">
+    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 sm:bottom-7 sm:right-7">
       <div className="group relative flex items-center">
         {/* Desktop Hover Tooltip */}
         <span
@@ -24,7 +24,7 @@ export function WhatsAppFab() {
           aria-hidden="true"
           animate={{ scale: [1, 1.24, 1], opacity: [0.45, 0, 0.45] }}
           transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute right-0 h-14 w-14 rounded-full border-2 border-gold-500"
+          className="pointer-events-none absolute right-0 h-12 w-12 rounded-full border-2 border-gold-500 sm:h-14 sm:w-14"
         />
 
         <motion.a
@@ -34,9 +34,9 @@ export function WhatsAppFab() {
           aria-label="Chat with MGB Realty on WhatsApp"
           whileHover={{ scale: 1.07 }}
           whileTap={{ scale: 0.94 }}
-          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#16573E] text-white shadow-lifted ring-2 ring-gold-500 transition-colors hover:bg-forest-950"
+          className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#16573E] text-white shadow-lifted ring-2 ring-gold-500 transition-colors hover:bg-forest-950 sm:h-14 sm:w-14"
         >
-          <WhatsAppIcon className="h-6 w-6" />
+          <WhatsAppIcon className="h-5 w-5 sm:h-6 sm:w-6" />
         </motion.a>
       </div>
     </div>

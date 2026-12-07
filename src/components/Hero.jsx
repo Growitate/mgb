@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Compass, Home, ShieldCheck } from 'lucide-react';
 import { BRAND, getWhatsAppUrl } from '../data/site';
 import { SmartImage } from './SmartImage';
-import { WhatsAppIcon } from './LogoMark';
+import { BrandEmblem, WhatsAppIcon } from './LogoMark';
 
 export function Hero() {
   const talkUrl = getWhatsAppUrl(
@@ -75,13 +75,12 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="absolute bottom-8 right-8 xl:bottom-10 xl:right-12"
           >
-            <div className="inline-flex items-center gap-3 rounded-2xl border border-gold-300/35 bg-forest-950/72 px-5 py-3.5 text-ivory-50 shadow-lifted backdrop-blur-md">
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-500/20 ring-1 ring-gold-500/50"
-                aria-hidden="true"
-              >
-                <span className="h-2.5 w-2.5 rounded-full bg-gold-500" />
-              </span>
+            <div className="inline-flex items-center gap-3.5 rounded-2xl border border-gold-300/35 bg-forest-950/78 px-5 py-3.5 text-ivory-50 shadow-lifted backdrop-blur-md">
+              <BrandEmblem
+                variant="light"
+                alt=""
+                className="h-10 w-auto shrink-0"
+              />
               <div>
                 <p className="text-sm font-bold tracking-[0.06em] text-ivory-50">
                   {BRAND.pillarsInline}
@@ -143,9 +142,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-8 flex flex-col items-stretch gap-3 xs:flex-row xs:flex-wrap xs:items-center xs:gap-3.5"
           >
-            <Link to="/properties" className="btn-gold group">
+            <Link to="/properties" className="btn-gold group justify-center">
               <span>Explore Properties</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
@@ -154,7 +153,7 @@ export function Hero() {
               href={talkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ghost-light group"
+              className="btn-ghost-light group justify-center"
             >
               <WhatsAppIcon className="h-4 w-4 text-forest-600 transition-colors group-hover:text-gold-300" />
               <span>Talk to Us</span>
@@ -186,6 +185,9 @@ export function Hero() {
               </p>
               <p className="text-xs text-ink-500">
                 North Goa · Panaji · South Goa
+              </p>
+              <p className="mt-1 text-[11px] font-semibold tracking-wide text-gold-700">
+                {BRAND.reraDisplay}
               </p>
             </div>
           </motion.div>
@@ -219,13 +221,12 @@ export function Hero() {
         </svg>
 
         <div className="absolute bottom-5 left-4 right-4 sm:left-6 sm:right-auto">
-          <div className="inline-flex items-center gap-3 rounded-2xl border border-gold-300/35 bg-forest-950/75 px-4 py-3 text-ivory-50 shadow-lifted backdrop-blur-md">
-            <span
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold-500/20 ring-1 ring-gold-500/50"
-              aria-hidden="true"
-            >
-              <span className="h-2 w-2 rounded-full bg-gold-500" />
-            </span>
+          <div className="inline-flex items-center gap-3 rounded-2xl border border-gold-300/35 bg-forest-950/80 px-4 py-3 text-ivory-50 shadow-lifted backdrop-blur-md">
+            <BrandEmblem
+              variant="light"
+              alt=""
+              className="h-8 w-auto shrink-0"
+            />
             <div>
               <p className="text-xs font-bold tracking-[0.06em] text-ivory-50">
                 {BRAND.pillarsInline}

@@ -55,13 +55,21 @@ export function Legal() {
               <span className="text-gold-300">Legal & Policies</span>
             </nav>
 
-            <h1 className="mt-4 font-serif text-3xl font-semibold sm:text-4xl">
-              Legal & Policies
-            </h1>
-            <p className="mt-2 max-w-xl text-sm text-ivory-100/75">
-              Clear terms, privacy commitments, refund clarity, and real estate
-              listing disclaimers for MGB Realty clients.
-            </p>
+            <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <h1 className="font-serif text-3xl font-semibold sm:text-4xl">
+                  Legal & Policies
+                </h1>
+                <p className="mt-2 max-w-xl text-sm text-ivory-100/75">
+                  Clear terms, privacy commitments, refund clarity, and real estate
+                  listing disclaimers for MGB Realty clients.
+                </p>
+              </div>
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gold-500/35 bg-forest-800/80 px-4 py-2 text-xs font-semibold text-gold-300">
+                <Shield className="h-3.5 w-3.5 text-gold-500" />
+                <span>{BRAND.reraDisplay}</span>
+              </span>
+            </div>
           </div>
         </div>
       </section>

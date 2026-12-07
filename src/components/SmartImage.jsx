@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export function SmartImage({
   src,
@@ -8,10 +8,22 @@ export function SmartImage({
   eager = false,
   ...rest
 }) {
+  const imgRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
 
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
+
+  const isNaturalHeight = className.includes('h-auto');
+
   return (
-    <div className={`relative overflow-hidden bg-ivory-100 ${wrapperClassName}`}>
+    <div className={`relative overflow-hidden bg-white ${wrapperClassName}`}>
       {!loaded && (
         <div
           aria-hidden="true"
@@ -19,6 +31,7 @@ export function SmartImage({
         />
       )}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
@@ -26,7 +39,11 @@ export function SmartImage({
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
-        className={`h-full w-full object-cover transition-all duration-700 ${
+        className={`w-full transition-all duration-700 ${
+          isNaturalHeight ? 'block h-auto' : 'h-full'
+        } ${
+          className.includes('object-contain') ? 'object-contain' : 'object-cover'
+        } ${
           loaded ? 'opacity-100 blur-0' : 'opacity-0 blur-sm scale-[1.02]'
         } ${className}`}
         {...rest}

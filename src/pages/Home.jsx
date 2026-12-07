@@ -22,13 +22,14 @@ import { PropertyCard } from '../components/PropertyCard';
 import { ServiceCard } from '../components/ServiceCard';
 import { StatCounter } from '../components/StatCounter';
 import { CtaBanner } from '../components/CtaBanner';
+import { BrandEmblem } from '../components/LogoMark';
 import { SmartImage } from '../components/SmartImage';
 import { PageTransition } from '../components/PageTransition';
 import { SEO } from '../components/SEO';
 
 const FEATURED_PROPERTIES = PROPERTIES.filter((p) => p.featured).slice(0, 4);
 
-export function Home({ isSaved, onToggleSave }) {
+export function Home() {
   const carouselRef = useRef(null);
   const [activeUsp, setActiveUsp] = useState(WHY_MGB_USPS[0].id);
 
@@ -109,8 +110,8 @@ export function Home({ isSaved, onToggleSave }) {
           >
             {QUICK_CATEGORY_CHIPS.map((chip) => (
               <Link
-                key={chip.type}
-                to={`/properties?type=${encodeURIComponent(chip.type)}`}
+                key={chip.label}
+                to={chip.query ? `/properties?${chip.query}` : chip.to}
                 className="inline-flex items-center gap-2 rounded-full border border-forest-950/12 bg-white px-4 py-2 text-xs font-semibold text-forest-800 shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-500 hover:bg-forest-950 hover:text-ivory-50"
               >
                 <span
@@ -134,13 +135,9 @@ export function Home({ isSaved, onToggleSave }) {
             {FEATURED_PROPERTIES.map((property) => (
               <div
                 key={property.id}
-                className="w-[86%] shrink-0 snap-start sm:w-[48%] lg:w-[37.5%]"
+                className="w-[90%] shrink-0 snap-start sm:w-[60%] lg:w-[47%]"
               >
-                <PropertyCard
-                  property={property}
-                  isSaved={isSaved(property.id)}
-                  onToggleSave={onToggleSave}
-                />
+                <PropertyCard property={property} />
               </div>
             ))}
           </div>
@@ -212,13 +209,13 @@ export function Home({ isSaved, onToggleSave }) {
                 transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 className="border-t border-forest-950/10 pt-8 lg:col-span-3 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-0"
               >
-                <div className="grid grid-cols-3 gap-6 lg:grid-cols-1 lg:gap-8">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6 lg:grid-cols-1 lg:gap-8">
                   {HOME_STATS.map((stat, idx) => (
                     <div
                       key={stat.id}
                       className={
                         idx !== 0
-                          ? 'lg:border-t lg:border-forest-950/10 lg:pt-7'
+                          ? 'border-t border-forest-950/10 pt-5 sm:border-t-0 sm:pt-0 lg:border-t lg:border-forest-950/10 lg:pt-7'
                           : ''
                       }
                     >
@@ -291,14 +288,21 @@ export function Home({ isSaved, onToggleSave }) {
                   description="We combine five years of local Goa ground reality with disciplined curation—so every decision feels measured, transparent, and well-advised."
                 />
 
-                <div className="mt-8 rounded-2xl border border-gold-500/25 bg-forest-800/60 p-5">
-                  <p className="font-serif text-lg italic leading-relaxed text-gold-300">
-                    “Your Trust, Our Commitment.”
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-ivory-100/70">
-                    No inflated claims—just straightforward advisory across
-                    North Goa, Panaji, and South Goa.
-                  </p>
+                <div className="mt-8 flex items-center gap-4 rounded-2xl border border-gold-500/25 bg-forest-800/60 p-5">
+                  <BrandEmblem
+                    variant="light"
+                    alt="MGB Realty crest"
+                    className="h-14 w-auto shrink-0"
+                  />
+                  <div>
+                    <p className="font-serif text-lg italic leading-relaxed text-gold-300">
+                      “Discovering Home, Together”
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ivory-100/70">
+                      Your Trust, Our Commitment — straightforward advisory across
+                      North Goa, Panaji, and South Goa.
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -311,7 +315,11 @@ export function Home({ isSaved, onToggleSave }) {
                       <div key={item.id} className="py-5">
                         <button
                           type="button"
-                          onClick={() => setActiveUsp(item.id)}
+                          onClick={() =>
+                            setActiveUsp((prev) =>
+                              prev === item.id ? null : item.id
+                            )
+                          }
                           aria-expanded={isOpen}
                           aria-controls={`usp-panel-${item.id}`}
                           className="flex w-full items-center justify-between gap-4 text-left focus-visible:outline-gold-500"

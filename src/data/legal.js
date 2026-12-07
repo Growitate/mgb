@@ -22,7 +22,7 @@ export const LEGAL_SECTIONS = [
       },
       {
         heading: '4. Data Retention & Contact',
-        body: 'You may request access to, correction of, or removal of your contact details from our enquiry records at any time by emailing Mgbrealtygoa@gmail.com or reaching us at +91 96998 47716.',
+        body: 'You may request access to, correction of, or removal of your contact details from our enquiry records at any time by emailing info@mgbrealtygoa.in or reaching us at +91 96998 47716.',
       },
     ],
   },
@@ -35,7 +35,7 @@ export const LEGAL_SECTIONS = [
     clauses: [
       {
         heading: '1. Role as Real Estate Consultancy',
-        body: 'MGB Realty operates as a Goa-based real estate consultancy and advisory service. Information published on this website is intended for general reference and initial property discovery, and does not constitute a legally binding offer, contract, or guarantee of availability.',
+        body: 'MGB Realty operates as a Goa RERA registered real estate consultancy and advisory service (RERA Reg. No.: AGGO04231250). Information published on this website is intended for general reference and initial property discovery, and does not constitute a legally binding offer, contract, or guarantee of availability.',
       },
       {
         heading: '2. Independent Verification',
@@ -72,7 +72,7 @@ export const LEGAL_SECTIONS = [
       },
       {
         heading: '4. Clarification Requests',
-        body: 'For any questions regarding fee terms or transaction documentation, please reach our team directly at Mgbrealtygoa@gmail.com or +91 96998 47716.',
+        body: 'For any questions regarding fee terms or transaction documentation, please reach our team directly at info@mgbrealtygoa.in or +91 96998 47716.',
       },
     ],
   },

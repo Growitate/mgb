@@ -1,18 +1,20 @@
 import React, { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronRight, RotateCcw, X } from 'lucide-react';
+import { ChevronRight, RotateCcw, ShieldCheck, X } from 'lucide-react';
+import { BRAND } from '../data/site';
 import { LOCATIONS, PROPERTIES, PROPERTY_TYPES } from '../data/properties';
 import { PropertyCard } from '../components/PropertyCard';
 import { CtaBanner } from '../components/CtaBanner';
 import { PageTransition } from '../components/PageTransition';
 import { SEO } from '../components/SEO';
 
-export function Properties({ isSaved, onToggleSave }) {
+export function Properties() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const paramType = searchParams.get('type');
   const paramLoc = searchParams.get('location');
+  const paramStatus = searchParams.get('status');
   const activeType =
     paramType && PROPERTY_TYPES.includes(paramType) && paramType !== 'All'
       ? paramType
@@ -21,16 +23,21 @@ export function Properties({ isSaved, onToggleSave }) {
     paramLoc && LOCATIONS.includes(paramLoc) && paramLoc !== 'All Locations'
       ? paramLoc
       : null;
+  const activeStatus =
+    paramStatus === 'For Rent' || paramStatus === 'For Sale'
+      ? paramStatus
+      : null;
 
   const filteredProperties = useMemo(() => {
     const list = PROPERTIES.filter((item) => {
       if (activeType && item.type !== activeType) return false;
       if (activeLocation && item.areaFilter !== activeLocation) return false;
+      if (activeStatus && item.status !== activeStatus) return false;
       return true;
     });
 
     return [...list].sort((a, b) => b.addedOrder - a.addedOrder);
-  }, [activeType, activeLocation]);
+  }, [activeType, activeLocation, activeStatus]);
 
   const handleClearUrlFilters = () => {
     setSearchParams({}, { replace: true });
@@ -74,8 +81,12 @@ export function Properties({ isSaved, onToggleSave }) {
                   and South Goa.
                 </p>
               </div>
-              <div className="flex items-center gap-3 text-xs font-semibold text-gold-300">
-                <span className="rounded-full border border-gold-500/35 bg-forest-800/80 px-4 py-2">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-gold-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/40 bg-forest-800/90 px-4 py-2">
+                  <ShieldCheck className="h-3.5 w-3.5 text-gold-500" />
+                  <span>{BRAND.reraDisplay}</span>
+                </span>
+                <span className="rounded-full border border-gold-500/30 bg-forest-800/70 px-4 py-2 text-ivory-100/80">
                   All prices shown in indicative “Starting at” format
                 </span>
               </div>
@@ -88,7 +99,7 @@ export function Properties({ isSaved, onToggleSave }) {
       <section className="py-10 md:py-14">
         <div className="container-site">
           {/* Show minimal dismissible pill only if navigated via a category/location link */}
-          {(activeType || activeLocation) && (
+          {(activeType || activeLocation || activeStatus) && (
             <div className="mb-6 flex flex-wrap items-center gap-2.5">
               {activeType && (
                 <span className="inline-flex items-center rounded-full bg-forest-950 px-3.5 py-1.5 text-xs font-semibold text-gold-300">
@@ -98,6 +109,11 @@ export function Properties({ isSaved, onToggleSave }) {
               {activeLocation && (
                 <span className="inline-flex items-center rounded-full bg-forest-950 px-3.5 py-1.5 text-xs font-semibold text-gold-300">
                   {activeLocation}
+                </span>
+              )}
+              {activeStatus && (
+                <span className="inline-flex items-center rounded-full bg-forest-950 px-3.5 py-1.5 text-xs font-semibold text-gold-300">
+                  {activeStatus}
                 </span>
               )}
               <button
@@ -111,20 +127,15 @@ export function Properties({ isSaved, onToggleSave }) {
             </div>
           )}
 
-          {/* Properties Grid */}
+          {/* Properties Grid — Larger 2-column showcase cards */}
           {filteredProperties.length > 0 ? (
             <motion.div
               layout
-              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+              className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:gap-8"
             >
               <AnimatePresence mode="popLayout">
                 {filteredProperties.map((property) => (
-                  <PropertyCard
-                    key={property.id}
-                    property={property}
-                    isSaved={isSaved(property.id)}
-                    onToggleSave={onToggleSave}
-                  />
+                  <PropertyCard key={property.id} property={property} />
                 ))}
               </AnimatePresence>
             </motion.div>

@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Instagram, Mail, MapPin, Phone, Check } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  Instagram,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+} from 'lucide-react';
 import { BRAND, NAV_LINKS, getWhatsAppUrl } from '../data/site';
 import { FOOTER_SERVICE_LINKS } from '../data/services';
 import { LogoMark } from './LogoMark';
@@ -16,7 +24,11 @@ export function Footer() {
       ? `Hi MGB Realty, I'm enquiring about: ${trimmed}`
       : 'Hi MGB Realty, I would like to enquire about properties in Goa.';
 
-    window.open(getWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
+    const url = getWhatsAppUrl(message);
+    const popup = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.href = url;
+    }
     setSubmitted(true);
     setQuickNote('');
     setTimeout(() => setSubmitted(false), 3500);
@@ -95,10 +107,14 @@ export function Footer() {
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
             {/* Column 1: Brand */}
             <div className="lg:col-span-4">
-              <Link to="/" className="group inline-block">
-                <LogoMark variant="light" />
+              <Link
+                to="/"
+                aria-label="MGB Realty Home"
+                className="group inline-block"
+              >
+                <LogoMark variant="light" size="lg" />
               </Link>
-              <p className="mt-5 font-serif text-xl italic text-gold-300">
+              <p className="mt-4 font-serif text-xl italic text-gold-300">
                 {BRAND.tagline}
               </p>
               <p className="mt-2.5 text-[11px] font-bold tracking-[0.2em] text-ivory-100/70">
@@ -108,7 +124,11 @@ export function Footer() {
                 Boutique Goa real estate consultancy guiding buyers and investors
                 through curated plots, villas, apartments, and transparent documentation.
               </p>
-              <div className="mt-6 flex items-center gap-3">
+              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-forest-800/80 px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-gold-300">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-gold-500" />
+                <span>{BRAND.reraDisplay}</span>
+              </div>
+              <div className="mt-5 flex items-center gap-3">
                 <a
                   href={BRAND.instagramUrl}
                   target="_blank"
@@ -227,9 +247,25 @@ export function Footer() {
           </div>
 
           {/* Bottom Bar */}
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-ivory-100/65 sm:flex-row">
-            <p>{BRAND.copyright}</p>
-            <nav aria-label="Legal links" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <div className="mt-12 flex flex-col items-center gap-3.5 border-t border-white/10 pt-6 text-xs text-ivory-100/65 md:grid md:grid-cols-3">
+            <p className="text-center md:text-left">{BRAND.copyright}</p>
+
+            <p className="text-center">
+              Built by{' '}
+              <a
+                href="https://growitate.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold uppercase tracking-wider text-ivory-50 transition-colors hover:text-gold-300"
+              >
+                GROWITATE
+              </a>
+            </p>
+
+            <nav
+              aria-label="Legal links"
+              className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 md:justify-end"
+            >
               <Link
                 to="/legal#privacy"
                 className="transition-colors hover:text-gold-300"

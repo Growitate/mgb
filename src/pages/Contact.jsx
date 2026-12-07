@@ -11,12 +11,13 @@ import {
   Mail,
   MapPin,
   Phone,
+  ShieldCheck,
 } from 'lucide-react';
 import { BRAND, getWhatsAppUrl } from '../data/site';
 import { FAQS } from '../data/faqs';
 import { GoaMap } from '../components/GoaMap';
 import { SectionHeading } from '../components/SectionHeading';
-import { WhatsAppIcon } from '../components/LogoMark';
+import { BrandEmblem, WhatsAppIcon } from '../components/LogoMark';
 import { PageTransition } from '../components/PageTransition';
 import { SEO } from '../components/SEO';
 
@@ -103,21 +104,23 @@ export function Contact() {
       `Property Enquiry (${form.interest}) — ${form.name.trim()}`
     )}&body=${encodeURIComponent(summary)}`;
 
-    setTimeout(() => {
-      setSubmitting(false);
-      setSubmittedPayload({
-        name: form.name.trim(),
-        channel: form.channel,
-        whatsappHref,
-        mailtoHref,
-      });
-
-      if (form.channel === 'whatsapp') {
-        window.open(whatsappHref, '_blank', 'noopener,noreferrer');
-      } else {
-        window.location.href = mailtoHref;
+    // Open synchronously within user gesture so iOS Safari & in-app browsers never block it
+    if (form.channel === 'whatsapp') {
+      const popup = window.open(whatsappHref, '_blank', 'noopener,noreferrer');
+      if (!popup) {
+        window.location.href = whatsappHref;
       }
-    }, 550);
+    } else {
+      window.location.href = mailtoHref;
+    }
+
+    setSubmitting(false);
+    setSubmittedPayload({
+      name: form.name.trim(),
+      channel: form.channel,
+      whatsappHref,
+      mailtoHref,
+    });
   };
 
   const handleChange = (field, value) => {
@@ -178,11 +181,18 @@ export function Contact() {
               className="flex flex-col justify-between rounded-[24px] bg-forest-950 p-7 text-ivory-50 shadow-lifted sm:p-10 lg:col-span-5"
             >
               <div>
-                <span className="eyebrow-label inline-flex items-center gap-2 text-gold-300">
-                  <span className="h-2 w-2 rounded-full bg-gold-500" />
-                  Direct Desk
-                </span>
-                <h2 className="mt-3 font-serif text-3xl font-semibold text-ivory-50">
+                <div className="mb-5 flex items-center justify-between gap-4">
+                  <span className="eyebrow-label inline-flex items-center gap-2 text-gold-300">
+                    <span className="h-2 w-2 rounded-full bg-gold-500" />
+                    Direct Desk
+                  </span>
+                  <BrandEmblem
+                    variant="light"
+                    alt="MGB Realty logo"
+                    className="h-11 w-auto"
+                  />
+                </div>
+                <h2 className="font-serif text-3xl font-semibold text-ivory-50">
                   Speak Directly With Us
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-ivory-100/75">
@@ -263,6 +273,20 @@ export function Contact() {
                       </span>
                       <span className="mt-0.5 block text-xs text-ivory-100/65">
                         North Goa · Panaji & Dona Paula · South Goa
+                      </span>
+                    </div>
+                  </li>
+
+                  <li className="flex items-start gap-4 rounded-2xl border border-gold-500/30 bg-forest-800/55 p-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-forest-950 text-gold-500 ring-1 ring-gold-500/40">
+                      <ShieldCheck className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <span className="block text-xs font-semibold uppercase tracking-wider text-gold-300/90">
+                        Goa RERA Registered
+                      </span>
+                      <span className="mt-1 block text-base font-bold tracking-wide text-ivory-50">
+                        Reg. No.: {BRAND.reraNumber}
                       </span>
                     </div>
                   </li>

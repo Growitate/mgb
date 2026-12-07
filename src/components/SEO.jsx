@@ -6,6 +6,8 @@ const LOCAL_BUSINESS_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'RealEstateAgent',
   name: BRAND.name,
+  logo: BRAND.logoOriginal,
+  image: BRAND.logoOriginal,
   description:
     'Goa-based boutique real estate consultancy specializing in curated residential plots, commercial plots, luxury villas, mid-segment villas, apartments, and investment advisory across Goa.',
   telephone: BRAND.phoneDisplay,
@@ -25,6 +27,11 @@ const LOCAL_BUSINESS_JSON_LD = {
     addressCountry: 'IN',
   },
   slogan: BRAND.tagline,
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'Goa RERA Registration Number',
+    value: BRAND.reraNumber,
+  },
 };
 
 export function SEO({ title, description, path = '/', image = '/images/hero-villa.jpg' }) {

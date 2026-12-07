@@ -43,13 +43,13 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-3 z-40 px-3 sm:top-4 sm:px-6">
+      <header className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-40 px-3 sm:top-4 sm:px-6">
         <nav
           aria-label="Primary navigation"
-          className={`mx-auto flex h-[68px] max-w-[1280px] items-center justify-between rounded-full px-4 sm:px-6 transition-all duration-300 ${
+          className={`isolate mx-auto flex h-[64px] max-w-[1280px] items-center justify-between gap-2 rounded-full bg-white px-3.5 xs:h-[68px] sm:h-[72px] sm:px-6 transition-shadow duration-300 ${
             scrolled
-              ? 'border border-forest-950/10 bg-ivory-50/92 shadow-soft backdrop-blur-xl'
-              : 'border border-white/60 bg-ivory-50/75 shadow-subtle backdrop-blur-lg'
+              ? 'border border-forest-950/12 shadow-soft'
+              : 'border border-forest-950/10 shadow-subtle'
           }`}
         >
           {/* Brand */}
@@ -138,7 +138,7 @@ export function Navbar() {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
-              className="ml-auto flex h-full w-full max-w-sm flex-col justify-between bg-forest-950 px-6 py-6 text-ivory-50 shadow-2xl"
+              className="safe-bottom ml-auto flex h-full max-h-[100dvh] w-full max-w-sm flex-col justify-between overflow-y-auto overscroll-contain bg-forest-950 px-6 pt-6 text-ivory-50 shadow-2xl"
             >
               {/* Top Header */}
               <div className="flex items-center justify-between border-b border-white/10 pb-5">

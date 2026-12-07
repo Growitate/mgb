@@ -3,6 +3,15 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      screens: {
+        xs: '380px',
+      },
+      opacity: {
+        12: '0.12',
+        78: '0.78',
+        88: '0.88',
+        92: '0.92',
+      },
       colors: {
         forest: {
           950: 'rgb(var(--forest-950-rgb) / <alpha-value>)',

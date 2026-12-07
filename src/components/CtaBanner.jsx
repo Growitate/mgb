@@ -50,12 +50,12 @@ export function CtaBanner({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="flex w-full flex-col items-stretch gap-3 xs:w-auto xs:flex-row xs:flex-wrap xs:items-center xs:gap-3.5">
               <a
                 href={getWhatsAppUrl(whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-forest group"
+                className="btn-forest group justify-center"
               >
                 <WhatsAppIcon className="h-4 w-4 text-gold-300" />
                 <span>WhatsApp Us</span>

@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
-  Heart,
   MapPin,
   Maximize2,
   PhoneCall,
@@ -17,13 +16,11 @@ import {
 } from 'lucide-react';
 import { BRAND, getWhatsAppUrl } from '../data/site';
 import { SmartImage } from './SmartImage';
-import { WhatsAppIcon } from './LogoMark';
+import { BrandEmblem, WhatsAppIcon } from './LogoMark';
 
 export function PropertyDrawer({
   property,
   onClose,
-  isSaved = false,
-  onToggleSave,
 }) {
   const [activeImage, setActiveImage] = useState(0);
   const [callbackOpen, setCallbackOpen] = useState(false);
@@ -73,7 +70,11 @@ export function PropertyDrawer({
     }
     setCallbackError('');
     const msg = `Hi MGB Realty, please call me back regarding ${property.name} (${property.location}). Name: ${callbackName.trim()}, Phone: ${callbackPhone.trim()}.`;
-    window.open(getWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+    const url = getWhatsAppUrl(msg);
+    const popup = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.href = url;
+    }
     setCallbackSent(true);
   };
 
@@ -98,11 +99,17 @@ export function PropertyDrawer({
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 34 }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-2xl flex-col bg-ivory-50 shadow-2xl"
+            className="flex h-full max-h-[100dvh] w-full max-w-2xl flex-col bg-ivory-50 shadow-2xl"
           >
             {/* Top Sticky Header */}
             <div className="flex items-center justify-between border-b border-forest-950/10 bg-white px-5 py-4 sm:px-7">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-3">
+                <BrandEmblem
+                  variant="dark"
+                  alt=""
+                  className="h-8 w-auto shrink-0"
+                />
+                <span aria-hidden="true" className="h-5 w-px bg-forest-950/12" />
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
                     property.status === 'For Rent'
@@ -112,29 +119,12 @@ export function PropertyDrawer({
                 >
                   {property.status}
                 </span>
-                <span className="text-xs font-semibold text-ink-500">
+                <span className="hidden text-xs font-semibold text-ink-500 sm:inline">
                   {property.type}
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.85 }}
-                  onClick={() => onToggleSave?.(property.id)}
-                  aria-label={isSaved ? 'Remove from saved' : 'Save property'}
-                  aria-pressed={isSaved}
-                  className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
-                    isSaved
-                      ? 'border-gold-500/50 bg-forest-950 text-gold-500'
-                      : 'border-forest-950/12 bg-ivory-50 text-forest-800 hover:bg-ivory-100'
-                  }`}
-                >
-                  <Heart
-                    className={`h-4 w-4 ${isSaved ? 'fill-gold-500' : ''}`}
-                  />
-                </motion.button>
-
                 <button
                   type="button"
                   onClick={onClose}
@@ -147,7 +137,7 @@ export function PropertyDrawer({
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-7">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7">
               {/* Main Gallery + 3 Thumbnails */}
               <div>
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-ivory-100 shadow-subtle">
@@ -426,7 +416,7 @@ export function PropertyDrawer({
             </div>
 
             {/* Sticky Bottom Action Bar */}
-            <div className="border-t border-forest-950/10 bg-white px-5 py-4 sm:px-7">
+            <div className="border-t border-forest-950/10 bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-7">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <a
                   href={getWhatsAppUrl(

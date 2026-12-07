@@ -11,11 +11,9 @@ import { About } from './pages/About';
 import { Contact } from './pages/Contact';
 import { Legal } from './pages/Legal';
 import { NotFound } from './pages/NotFound';
-import { useSavedProperties } from './hooks/useSavedProperties';
 
 export default function App() {
   const location = useLocation();
-  const { savedIds, isSaved, toggleSave } = useSavedProperties();
 
   return (
     <MotionConfig reducedMotion="user">
@@ -35,22 +33,8 @@ export default function App() {
         <main id="main-content" className="flex-1">
           <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
-              <Route
-                path="/"
-                element={
-                  <Home isSaved={isSaved} onToggleSave={toggleSave} />
-                }
-              />
-              <Route
-                path="/properties"
-                element={
-                  <Properties
-                    savedIds={savedIds}
-                    isSaved={isSaved}
-                    onToggleSave={toggleSave}
-                  />
-                }
-              />
+              <Route path="/" element={<Home />} />
+              <Route path="/properties" element={<Properties />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/legal" element={<Legal />} />
